@@ -135,6 +135,10 @@ dialog div{display:flex;gap:clamp(20px,4vw,40px)}
 .seen .empty{--drop:60px;--b:16px;width:clamp(359px,47.9vw,659px);height:clamp(240px,32vw,440px);margin:44px 0 0 20px;border:var(--b) solid var(--wood);outline:1px solid var(--rim)}
 .seen .empty::before{bottom:calc(100% + var(--b));inset-inline:calc(var(--b)*-1)}
 .seen li img{height:clamp(240px,32vw,440px);width:auto}
+.who{--tilt:-1.2deg;padding:0 var(--edge) clamp(64px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:1fr auto;gap:24px clamp(24px,4vw,64px);align-items:end}
+.who .mount{grid-area:1/2/3/3}
+.who h2{font-size:clamp(2.8rem,7vw,7rem);line-height:.9}
+.who h2 b{display:block;font-weight:800;color:transparent;-webkit-text-stroke:clamp(1px,.12vw,2px) var(--light)}
 .end{position:relative;background:#000}
 .end div{position:absolute;inset:clamp(20px,4vw,64px) var(--edge) auto}
 .end a{display:inline-block;font-weight:800;font-size:clamp(2.6rem,8vw,7.4rem);line-height:1;letter-spacing:-.015em;text-decoration:none}
@@ -175,6 +179,7 @@ dialog div{display:flex;gap:clamp(20px,4vw,40px)}
   .card{max-width:none}
   .tout[data-show=works] ul{--row:62vw}
   .site .pair .wrap{display:flex;flex-direction:column;align-items:stretch}
+  .who{display:flex;flex-direction:column;align-items:stretch}
   .mount{--drop:36px;margin:14px -8px 0;rotate:calc(var(--tilt)*.55)}
   .mount::after{top:-2px}
   .frame{border-width:10px;border-top-width:16px}
@@ -182,4 +187,4 @@ dialog div{display:flex;gap:clamp(20px,4vw,40px)}
   .end div{position:static;padding:56px var(--edge) 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site *{transition:none!important}}
-@media (forced-colors:active){.pair h2,h1 b,.seen h2 b,.tout h2 b{color:CanvasText;background:none;-webkit-text-stroke:0}}
+@media (forced-colors:active){.pair h2,h1 b,.seen h2 b,.tout h2 b,.who h2 b{color:CanvasText;background:none;-webkit-text-stroke:0}}

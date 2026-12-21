@@ -4,6 +4,7 @@ import { getCollection, getEntry } from 'astro:content'
 import favicon from '../assets/favicon.svg?url'
 import stage from '../assets/stage.jpg'
 import Gallery from '../components/Gallery.astro'
+import Portrait from '../components/Portrait.astro'
 import Rail from '../components/Rail.astro'
 import Stop from '../components/Stop.astro'
 import Strip from '../components/Strip.astro'
@@ -48,6 +49,7 @@ const preview = await getImage({ src: workOf(stops[0]).image, width: 1080, forma
         </div>
         {unpainted.length > 0 && <Strip photos={unpainted} />}
         <Gallery items={everything} />
+        <Portrait />
       </main>
       <footer class="end">
         <div>
