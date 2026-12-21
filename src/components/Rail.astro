@@ -3,13 +3,17 @@ import train from '../assets/favicon.svg?url'
 import { colours } from '../lib/wall.js'
 
 const { stops } = Astro.props
+const last = stops.at(-1)
 ---
 
 <nav class="rail" aria-label="Le trajet">
   <div>
     <a class="brand" href={`#${stops[0].work.id}`}>Amine Sekhane</a>
-    <p class="to">Direction <b>{stops.at(-1).station}</b></p>
-    <a class="more" href="#tout">Tout voir</a>
+    <a class="to" href={`#${last.work.id}`}>
+      <b class="sr">Direction</b>
+      <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 7h17M11 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+      {last.station}
+    </a>
     <p class="now" aria-hidden="true">{stops[0].station}</p>
     <ol style={`--stops:${stops.length}`}>
       {
@@ -21,5 +25,6 @@ const { stops } = Astro.props
       }
       <li class="train" aria-hidden="true"><img src={train} width="30" height="30" alt="" /></li>
     </ol>
+    <a class="more" href="#tout"><b class="short">Tout voir</b><b class="long">Voir toutes mes créations</b></a>
   </div>
 </nav>
