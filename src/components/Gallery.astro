@@ -1,0 +1,55 @@
+---
+import { getImage, Image } from 'astro:assets'
+import { tilt } from '../lib/wall.js'
+
+const { items } = Astro.props
+const cards = await Promise.all(
+  items.map(async item => {
+    const { image } = item.data
+    const full = await getImage({ src: image, width: Math.min(1800, image.width), format: 'webp', quality: 82 })
+    return { ...item.data, kind: item.data.kind ?? 'photo', full }
+  }),
+)
+const photos = cards.filter(card => card.kind === 'photo').length
+---
+
+<section class="tout" id="tout">
+  <h2><b>Tout,</b> de la nuit au jour.</h2>
+  <p class="en" lang="en">Everything, from night to day.</p>
+  <div class="filter" role="group" aria-label="Filtrer les images">
+    <button type="button" data-show="" aria-pressed="true">Tout {cards.length}</button>
+    <button type="button" data-show="works" aria-pressed="false">Peintures et dessins {cards.length - photos}</button>
+    <button type="button" data-show="photos" aria-pressed="false">Photos {photos}</button>
+  </div>
+  <ul>
+    {
+      cards.map((card, index) => (
+        <li data-kind={card.kind} style={`--r:${(card.image.width / card.image.height).toFixed(3)};--t:${tilt(index, 0.4, 1.9)}deg`}>
+          <button
+            type="button"
+            data-full={card.full.src}
+            data-width={card.full.attributes.width}
+            data-height={card.full.attributes.height}
+            data-title={card.title}
+            data-lang={card.language}
+            data-info={card.medium || undefined}
+            data-text={card.text || undefined}
+          >
+            <Image src={card.image} alt={card.alt} widths={[240, 480, 720]} sizes="(min-width: 700px) 24vw, 46vw" quality={76} />
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<dialog aria-label="Image en grand">
+  <img alt="" />
+  <p aria-live="polite"><b></b> <span></span> <small></small></p>
+  <q></q>
+  <div>
+    <button type="button" data-step="-1">Précédente</button>
+    <button type="button" data-step="1">Suivante</button>
+    <button type="button" data-close>Fermer</button>
+  </div>
+</dialog>

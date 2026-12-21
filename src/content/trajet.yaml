@@ -1,0 +1,72 @@
+stops:
+  - work: flashback
+    photo: ../assets/trajet/stops/0/photo.jpg
+    station: Saint-Michel
+    place: Espace Saint-Michel
+    caption: Cinéma, Paris
+    translation: A flashback I never even lived.
+    colour: bleu
+    stroke: 0.1,0.66 0.36,0.47 0.82,0.24
+  - work: coffee
+    photo: ../assets/trajet/stops/1/photo.jpg
+    station: Le café
+    place: Le café
+    caption: Peinture à l’huile, 50 × 40 cm.
+    captionEn: Oil painting, 50 × 40 cm.
+    note: Not everyone you wait for is meant to return.
+    colour: orange
+    stroke: 0.96,0.5 0.72,0.72 0.16,0.9
+  - work: yellow-lights
+    photo: ../assets/trajet/stops/2/photo.jpg
+    station: La rue, de jour
+    place: La rue, de jour
+    caption: Vue en plein jour, peinte de nuit.
+    captionEn: Seen in daylight, painted at night.
+    colour: ocre
+    stroke: 0.94,0.26 0.7,0.5 0.5,0.94
+  - work: dream
+    photo: ../assets/trajet/stops/3/photo.jpg
+    station: Le carrefour
+    place: Le carrefour
+    caption: Sous la pluie, la nuit.
+    captionEn: In the rain, at night.
+    colour: petrole
+    stroke: 0.3,0.16 0.34,0.5 0.26,0.96
+  - work: abysses
+    photo: ../assets/trajet/stops/4/photo.jpg
+    station: La rue, de nuit
+    place: La rue, de nuit
+    caption: Peinture à l’huile. Publiée avec des paroles de Vald.
+    captionEn: Oil painting. Posted with lyrics by Vald.
+    colour: vert
+    stroke: 0.3,0.2 0.42,0.46 0.38,0.76
+  - work: homeward
+    photo: ../assets/trajet/stops/5/photo.jpg
+    station: Commerce
+    place: Commerce
+    caption: >-
+      Métro, Paris. Huile sur toile, d’après une chanson écoutée dans chaque
+      train du retour, du temps de l’école d’art.
+    captionEn: >-
+      Paris metro. Oil on canvas, about a song played on every train home from
+      art school.
+    quote: always reminds me how far i am
+    quoteFr: Me rappelle toujours à quel point je suis loin.
+    colour: rouge
+    stroke: 0.05,0.66 0.3,0.42 0.62,0.2
+  - work: belleville
+    photo: ../assets/trajet/stops/6/photo.jpg
+    station: L’aéroport
+    place: L’aéroport
+    caption: Huile sur toile.
+    captionEn: Oil on canvas.
+    colour: brique
+    stroke: 0.2,0.94 0.28,0.5 0.36,0.12
+  - work: going-home
+    photo: ../assets/trajet/stops/7/photo.jpg
+    station: En vol
+    place: En vol
+    caption: Au-dessus des nuages et des villes allumées.
+    captionEn: Above the clouds and the lit cities.
+    colour: violet
+    stroke: 0.24,0.62 0.46,0.4 0.74,0.3

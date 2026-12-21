@@ -1,0 +1,25 @@
+---
+import train from '../assets/favicon.svg?url'
+import { colours } from '../lib/wall.js'
+
+const { stops } = Astro.props
+---
+
+<nav class="rail" aria-label="Le trajet">
+  <div>
+    <a class="brand" href={`#${stops[0].work.id}`}>Amine Sekhane</a>
+    <p class="to">Direction <b>{stops.at(-1).station}</b></p>
+    <a class="more" href="#tout">Tout voir</a>
+    <p class="now" aria-hidden="true">{stops[0].station}</p>
+    <ol style={`--stops:${stops.length}`}>
+      {
+        stops.map(stop => (
+          <li style={`--tint:${colours[stop.colour].tint}`}>
+            <a href={`#${stop.work.id}`}><i /><span>{stop.station}</span></a>
+          </li>
+        ))
+      }
+      <li class="train" aria-hidden="true"><img src={train} width="30" height="30" alt="" /></li>
+    </ol>
+  </div>
+</nav>

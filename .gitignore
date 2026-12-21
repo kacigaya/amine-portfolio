@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+Photographie/
+Peintures/
+mockup/
+webskrap-output/

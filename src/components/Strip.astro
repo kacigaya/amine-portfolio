@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets'
+import { tilt } from '../lib/wall.js'
+
+const { photos } = Astro.props
+---
+
+<section class="seen" id="seen">
+  <h2><b>Vu.</b> Pas encore peint.</h2>
+  <p class="en" lang="en">Seen. Not painted yet.</p>
+  <ul tabindex="0" aria-label="Photographies">
+    {
+      photos.map((photo, index) => (
+        <li style={`--t:${tilt(index, 1.2, 2.7)}deg`}>
+          <Image src={photo.data.image} alt={photo.data.alt} widths={[400, 700, 1300]} sizes="(min-width: 700px) 48vw, 360px" quality={76} />
+        </li>
+      ))
+    }
+    <li class="empty" style="--t:-.6deg" role="img" aria-label="Un cadre vide."></li>
+  </ul>
+</section>

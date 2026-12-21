@@ -1,0 +1,66 @@
+---
+import { getImage, Image } from 'astro:assets'
+import { getCollection, getEntry } from 'astro:content'
+import favicon from '../assets/favicon.svg?url'
+import stage from '../assets/stage.jpg'
+import Gallery from '../components/Gallery.astro'
+import Rail from '../components/Rail.astro'
+import Stop from '../components/Stop.astro'
+import Strip from '../components/Strip.astro'
+import { fromNightToDay } from '../lib/brightness.js'
+import '../styles/site.css'
+
+const works = await getCollection('works')
+const photos = await getCollection('photos')
+const { stops } = (await getEntry('trajet', 'trajet'))!.data
+const everything = await fromNightToDay([...works, ...photos], item => item.data.image.fsPath)
+const unpainted = everything.filter(item => item.collection === 'photos' && item.data.unpainted)
+const workOf = stop => works.find(work => work.id === stop.work.id)!.data
+const title = 'Amine Sekhane, peinture et photographie'
+const description = 'Les peintures d’Amine Sekhane, cachées sous ses photographies.'
+const page = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site)
+const preview = await getImage({ src: workOf(stops[0]).image, width: 1080, format: 'jpg' })
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={page} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="theme-color" content="#100e0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={page} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="site">
+      <main>
+        <div class="route">
+          <Rail stops={stops} />
+          {stops.map((stop, index) => <Stop stop={stop} work={workOf(stop)} index={index} />)}
+        </div>
+        {unpainted.length > 0 && <Strip photos={unpainted} />}
+        <Gallery items={everything} />
+      </main>
+      <footer class="end">
+        <div>
+          <a href="https://www.instagram.com/amine_skn/" target="_blank" rel="noopener">@amine_skn</a>
+          <p>La suite est sur Instagram. <span class="en" lang="en">More on Instagram.</span></p>
+        </div>
+        <Image src={stage} alt="Deux artistes, minuscules et éclairés, au milieu d’une salle de concert noire." widths={[640, 1080, 1616]} sizes="100vw" />
+      </footer>
+      <p class="sr" role="status" id="status"></p>
+    </div>
+    <script>
+      import '../scripts/stops.js'
+      import '../scripts/gallery.js'
+    </script>
+  </body>
+</html>

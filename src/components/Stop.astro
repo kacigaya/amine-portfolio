@@ -1,0 +1,67 @@
+---
+import { getImage, Image } from 'astro:assets'
+import { colours, cropSize, stopLayout, stopTilt } from '../lib/wall.js'
+
+const { stop, work, index } = Astro.props
+const { painted, tint } = colours[stop.colour]
+const ratio = work.image.width / work.image.height
+const photo = await getImage({
+  src: stop.photo,
+  ...cropSize(stop.photo.width, stop.photo.height, ratio, 1600),
+  fit: 'cover',
+  format: 'webp',
+  quality: 78,
+})
+---
+
+<section
+  class:list={['pair', stopLayout(index, ratio)]}
+  id={stop.work.id}
+  style={`--tilt:${stopTilt(index)}deg;--painted:${painted};--tint:${tint}`}
+  data-stroke={stop.stroke}
+>
+  <div class="wrap">
+    {
+      index === 0 && (
+        <div class="lead">
+          <h1><b>Vu,</b> puis peint.</h1>
+          <p>Il y a une peinture sous chaque photo. Glissez dessus pour la peindre.</p>
+          <p class="en" lang="en">There is a painting under every photograph. Drag across it, or press “Peindre”.</p>
+        </div>
+      )
+    }
+    <div class="mount">
+      <div class="frame">
+        <Image
+          src={work.image}
+          alt={work.alt}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 700px) 62vw, 100vw"
+          quality={82}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+        <canvas data-src={photo.src} aria-hidden="true"></canvas>
+        <i class="brush" aria-hidden="true"></i>
+      </div>
+    </div>
+    <h2 lang={work.language}>{work.title}</h2>
+    <div class="words">
+      {stop.translation && <p class="en" lang="en">{stop.translation}</p>}
+      {stop.note && <p class="note" lang="en">“{stop.note}”</p>}
+      <div class="card">
+        <p class="place">{stop.place}</p>
+        {stop.caption && <p>{stop.caption}</p>}
+        {stop.captionEn && <p class="en" lang="en">{stop.captionEn}</p>}
+      </div>
+      <button type="button">Peindre</button>
+    </div>
+    {
+      stop.quote && (
+        <blockquote>
+          <p lang="en">“{stop.quote}”</p>
+          {stop.quoteFr && <footer>« {stop.quoteFr} »</footer>}
+        </blockquote>
+      )
+    }
+  </div>
+</section>
