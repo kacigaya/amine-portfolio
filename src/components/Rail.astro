@@ -1,5 +1,6 @@
 ---
-import train from '../assets/favicon.svg?url'
+import Signature from '../assets/signature.svg'
+import train from '../assets/train.svg?url'
 import { colours } from '../lib/wall.js'
 
 const { stops } = Astro.props
@@ -8,7 +9,7 @@ const last = stops.at(-1)
 
 <nav class="rail" aria-label="Le trajet">
   <div>
-    <a class="brand" href={`#${stops[0].work.id}`}>Amine Sekhane</a>
+    <a class="brand" href={`#${stops[0].work.id}`}><Signature width="359" height="235" aria-hidden="true" />Amine Sekhane</a>
     <a class="to" href={`#${last.work.id}`}>
       <b class="sr">Direction</b>
       <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 7h17M11 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" /></svg>
