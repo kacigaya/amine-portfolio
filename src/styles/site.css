@@ -160,7 +160,8 @@ dialog div button{--tape:color-mix(in srgb,var(--sodium),var(--print));color:#1b
 dialog div button::before{inset:8px calc(clamp(7px,1.6vw,14px)*-1);box-shadow:var(--cast);padding:0 3px;background:linear-gradient(#ffffff59,#fff0 30%,#fff0 72%,#5a4a2a33) content-box,url(../assets/card.webp) 0 0/256px content-box,linear-gradient(var(--tape) 0 0) content-box,linear-gradient(to top left,var(--tape) 50%,#0000 0) 0 0/3px 6px repeat-y,linear-gradient(to top right,var(--tape) 50%,#0000 0) 100% 0/3px 6px repeat-y}
 .seen{padding-block:clamp(56px,7vw,110px)}
 .seen h2{padding-inline:var(--edge);font-size:clamp(2.8rem,8vw,7.4rem);line-height:.86;text-wrap:balance}
-.seen ul{list-style:none;padding:26px var(--edge) 40px;margin-top:clamp(8px,1.5vw,24px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none}
+.seen ul{list-style:none;padding:26px var(--edge) 40px;margin-top:clamp(8px,1.5vw,24px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.seen ul:active{cursor:grabbing}
 .seen li{--b:10px;position:relative;flex:none;background:var(--print);border:var(--b) solid var(--print);border-top-width:18px;border-image:url(../assets/print.webp) 48;box-shadow:var(--paper);rotate:var(--t);transform-origin:50% 0;transition:rotate .15s,translate .15s}
 .seen li::after{top:calc(-9px - var(--pin)*.79)}
 .seen li:hover{rotate:0deg;translate:0 -2px;z-index:1}
