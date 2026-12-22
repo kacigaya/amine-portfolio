@@ -39,3 +39,8 @@ stops:
     station: In flight
     colour: violet
     stroke: 0.24,0.62 0.46,0.4 0.74,0.3
+  - work: embrace
+    photo: ../assets/trajet/stops/8/photo.jpg
+    station: The avenue
+    colour: bleu
+    stroke: 0.1,0.16 0.4,0.3 0.74,0.44

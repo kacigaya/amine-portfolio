@@ -45,6 +45,7 @@ const photo = await getImage({
     </div>
     <h2>{work.title}</h2>
     <div class="words">
+      {work.text && <blockquote class="sticky">{work.text}</blockquote>}
       {work.medium && <div class="card"><p>{work.medium}</p></div>}
       <button type="button">Show painting</button>
     </div>

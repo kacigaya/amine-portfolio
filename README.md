@@ -1,6 +1,6 @@
 # Amine Sekhane, portfolio
 
-A static Astro site. Eight photographs each hide a painting, and the visitor brushes over the photograph to uncover it.
+A static Astro site. Nine photographs each hide a painting, and the visitor brushes over the photograph to uncover it.
 
 ## Run it
 
@@ -36,6 +36,7 @@ text: Optional text by the artist.
 ```
 
 - `kind` is `painting` (hung from a nail), `drawing` (pinned), or `digital` (shown on a screen, also in the digital art section).
+- `text` appears in the large view, and on a sticky note if the painting is a stop.
 - Photographs are in `src/content/photos`. With `unpainted: true`, a photograph also appears in the "Photographs" strip.
 - To remove an item, delete its text file and its image folder.
 - `src/content/trajet.yaml` lists the stops of the metro line, in order. The line holds 2 to 9 stops, because a longer line does not fit beside the page on a laptop.
