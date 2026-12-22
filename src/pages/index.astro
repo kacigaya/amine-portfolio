@@ -19,7 +19,7 @@ const everything = await fromNightToDay([...works, ...photos], item => item.data
 const unpainted = everything.filter(item => item.collection === 'photos' && item.data.unpainted)
 const digital = works.filter(work => work.data.kind === 'digital')
 const workOf = stop => works.find(work => work.id === stop.work.id)!.data
-const title = 'Amine Sekhane, painting and photography'
+const title = 'Amine Sekhane, Artist'
 const description = 'Paintings, digital art and photographs by Amine Sekhane.'
 const page = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site)
 const preview = await getImage({ src: workOf(stops[0]).image, width: 1080, format: 'jpg' })
