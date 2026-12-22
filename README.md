@@ -36,7 +36,7 @@ medium: Huile sur toile, 60 × 50 cm
 text: Optional text by the artist.
 ```
 
-- `kind` is `painting` (hung from a nail) or `drawing` (pinned). `language` is `fr` or `en`.
+- `kind` is `painting` (hung from a nail), `drawing` (pinned), or `digital` (shown on a screen, also in the digital art section). `language` is `fr` or `en`.
 - Photographs are in `src/content/photos`. With `unpainted: true`, a photograph also appears in the "Pas encore peint" strip.
 - To remove an item, delete its text file and its image folder.
 - `src/content/trajet.yaml` lists the stops of the metro line, in order. The line holds 2 to 9 stops, because a longer line does not fit beside the page on a laptop.

@@ -11,7 +11,7 @@ const works = defineCollection({
     z.object({
       title: z.string().min(1),
       language: z.enum(['fr', 'en']),
-      kind: z.enum(['painting', 'drawing']),
+      kind: z.enum(['painting', 'drawing', 'digital']),
       image: image(),
       alt: z.string().min(1),
       medium: text,

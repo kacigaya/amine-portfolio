@@ -7,10 +7,10 @@ const cards = await Promise.all(
   items.map(async item => {
     const { image } = item.data
     const full = await getImage({ src: image, width: Math.min(1800, image.width), format: 'webp', quality: 82 })
-    return { ...item.data, kind: item.data.kind ?? 'photo', full }
+    return { ...item.data, id: item.id, kind: item.data.kind ?? 'photo', full }
   }),
 )
-const photos = cards.filter(card => card.kind === 'photo').length
+const count = kind => cards.filter(card => card.kind === kind).length
 ---
 
 <section class="tout" id="tout">
@@ -18,8 +18,9 @@ const photos = cards.filter(card => card.kind === 'photo').length
   <p class="en" lang="en">Everything, from night to day.</p>
   <div class="filter" role="group" aria-label="Filtrer les images">
     <button type="button" data-show="" aria-pressed="true">Tout {cards.length}</button>
-    <button type="button" data-show="works" aria-pressed="false">Peintures et dessins {cards.length - photos}</button>
-    <button type="button" data-show="photos" aria-pressed="false">Photos {photos}</button>
+    <button type="button" data-show="works" aria-pressed="false">Peintures et dessins {count('painting') + count('drawing')}</button>
+    <button type="button" data-show="digital" aria-pressed="false">Arts numériques {count('digital')}</button>
+    <button type="button" data-show="photos" aria-pressed="false">Photos {count('photo')}</button>
   </div>
   <ul>
     {
@@ -27,6 +28,7 @@ const photos = cards.filter(card => card.kind === 'photo').length
         <li data-kind={card.kind} style={`--r:${(card.image.width / card.image.height).toFixed(3)};--t:${tilt(index, 0.4, 1.9)}deg`}>
           <button
             type="button"
+            data-id={card.id}
             data-full={card.full.src}
             data-width={card.full.attributes.width}
             data-height={card.full.attributes.height}

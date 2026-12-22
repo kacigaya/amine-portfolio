@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets'
+
+const { works } = Astro.props
+const shape = work => work.data.image.width / work.data.image.height
+const [widest, ...others] = [...works].sort((a, b) => shape(b) - shape(a))
+const rows = [[widest], others].filter(row => row.length)
+---
+
+<section class="digital" id="numerique">
+  <div>
+    <h2><b>Peint.</b> Sans peinture.</h2>
+    <p>Arts numériques. <span class="en" lang="en">Digital art.</span></p>
+  </div>
+  {
+    rows.map((row, index) => (
+      <ul>
+        {row.map(work => (
+          <li style={`--r:${shape(work).toFixed(3)}`}>
+            <button type="button" class="screen" data-work={work.id}>
+              <Image
+                src={work.data.image}
+                alt={work.data.alt}
+                widths={[480, 800, 1200, 1600]}
+                sizes={index === 0 ? '(min-width: 700px) 62vw, 92vw' : '(min-width: 700px) 32vw, 92vw'}
+                quality={82}
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+</section>
