@@ -1,12 +1,12 @@
 export const colours = {
-  bleu: { painted: '#4a6182', tint: '#9fc0ee' },
-  orange: { painted: '#7f5643', tint: '#e4b290' },
-  ocre: { painted: '#725c46', tint: '#d9b887' },
-  petrole: { painted: '#4d6370', tint: '#91c7df' },
-  vert: { painted: '#516557', tint: '#9acca8' },
-  rouge: { painted: '#81544c', tint: '#eaad9f' },
-  brique: { painted: '#7a5851', tint: '#e1b1a4' },
-  violet: { painted: '#645a81', tint: '#c1b5ea' },
+  bleu: { painted: '#4a6182', tint: '#4f9bff' },
+  orange: { painted: '#7f5643', tint: '#ff9440' },
+  ocre: { painted: '#725c46', tint: '#ffb52e' },
+  petrole: { painted: '#4d6370', tint: '#3cc0f0' },
+  vert: { painted: '#516557', tint: '#54c47d' },
+  rouge: { painted: '#81544c', tint: '#ff6a4d' },
+  brique: { painted: '#7a5851', tint: '#e58a72' },
+  violet: { painted: '#645a81', tint: '#a883ff' },
 }
 
 export const strokePattern = /^(?:[01]|0?\.\d+),(?:[01]|0?\.\d+)(?: (?:[01]|0?\.\d+),(?:[01]|0?\.\d+))+$/
