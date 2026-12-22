@@ -10,7 +10,6 @@ body{margin:0;background:#000}
 .site img{display:block;width:100%;height:auto}
 .site a{color:inherit}
 .site :focus-visible{outline:3px solid var(--sodium);outline-offset:4px}
-.en{opacity:.9}
 h1,h2,blockquote p,.seen h2{font-weight:800;letter-spacing:-.015em;word-spacing:.07em}
 .site{isolation:isolate}
 .route{position:relative}
@@ -70,7 +69,6 @@ h1,h2,blockquote p,.seen h2{font-weight:800;letter-spacing:-.015em;word-spacing:
 .full .words{grid-area:2/2}
 .card{position:relative;isolation:isolate;width:100%;max-width:340px;padding:24px 16px 14px;display:grid;gap:6px;color:#1b1a17;filter:drop-shadow(1px 2px 1px #0007) drop-shadow(5px 9px 9px #0006)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#fff0 50%,#5a4a2a24),repeating-linear-gradient(#0000 0 18px,#cfdde8 18px 19px),repeating-linear-gradient(90deg,#0000 0 18px,#cfdde8 18px 19px),#fbfaf4;-webkit-mask:radial-gradient(circle at 50% 8px,#0000 2.5px,#000 3px) 0 0/19px 100% round;mask:radial-gradient(circle at 50% 8px,#0000 2.5px,#000 3px) 0 0/19px 100% round}
-.card .en{opacity:1;color:#4c4840}
 .place{font-weight:800;font-size:1.35rem;line-height:1.1}
 .pair h2{grid-column:1/-1;font-size:calc(var(--fit)*1cqw);line-height:.86;padding-bottom:.12em;white-space:nowrap}
 .pair h2,h1 b{color:transparent;-webkit-text-stroke:clamp(1px,.12vw,2px) var(--light);paint-order:stroke}
@@ -88,11 +86,10 @@ h1,h2,blockquote p,.seen h2{font-weight:800;letter-spacing:-.015em;word-spacing:
 .flip h2{grid-area:1/2;font-size:clamp(2.6rem,7.6cqw,7rem);line-height:.92}
 .flip .words{grid-area:2/2}
 .note{font-size:1.5rem;line-height:1.25;max-width:24ch;margin-bottom:8px}
-h1{font-size:clamp(3.6rem,11.4cqw,8.4rem);line-height:.9;margin-bottom:.1em;white-space:nowrap}
+h1{font-size:clamp(3rem,9.2cqw,8.4rem);line-height:.9;margin-bottom:.1em;white-space:nowrap}
 h1 b{display:block;font-weight:800}
 blockquote{grid-column:1/-1;margin:clamp(40px,7vw,110px) 0 clamp(20px,3vw,48px)}
 blockquote p{font-size:clamp(3.6rem,15.4cqw,11.5rem);line-height:.84;text-wrap:balance;text-indent:-.38em;padding-left:.38em}
-blockquote footer{margin-top:24px;font-size:1.35rem}
 .waiting img{visibility:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .done canvas{pointer-events:none}
@@ -104,7 +101,6 @@ button:active{text-underline-offset:.16em}
 .tout{container-type:inline-size;padding-block:0 clamp(56px,7vw,110px);scroll-margin-top:32px}
 .tout h2{padding-inline:var(--edge);font-weight:800;letter-spacing:-.015em;word-spacing:.07em;font-size:clamp(2.8rem,8vw,7.4rem);line-height:.9;text-wrap:balance}
 .tout h2 b{display:block;font-weight:800;color:transparent;-webkit-text-stroke:clamp(1px,.12vw,2px) var(--light)}
-.tout>.en{padding-inline:var(--edge);margin-top:16px}
 .filter{padding:clamp(16px,2vw,28px) var(--edge);display:flex;flex-wrap:wrap;gap:0 28px}
 .filter button{text-decoration-color:transparent}
 .filter button:hover{text-decoration-color:currentColor}
@@ -157,7 +153,6 @@ dialog div{display:flex;gap:clamp(20px,4vw,40px)}
 .seen{padding-block:clamp(56px,7vw,110px)}
 .seen h2{padding-inline:var(--edge);font-size:clamp(2.8rem,8vw,7.4rem);line-height:.86;text-wrap:balance}
 .seen h2 b{display:block;font-weight:800;color:transparent;-webkit-text-stroke:clamp(1px,.12vw,2px) var(--light)}
-.seen .en{padding-inline:var(--edge);margin-top:16px}
 .seen ul{list-style:none;padding:26px var(--edge) 40px;margin-top:clamp(8px,1.5vw,24px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-color:var(--light) transparent}
 .seen li{--b:10px;position:relative;flex:none;border:var(--b) solid var(--print);border-top-width:18px;box-shadow:0 1px 0 #b5ae9c,2px 3px 3px #0007,7px 14px 22px -8px #000c;rotate:var(--t);transform-origin:50% 0;transition:rotate .15s,translate .15s}
 .seen li::after{top:calc(-9px - var(--pin)*.79)}
@@ -204,9 +199,10 @@ dialog div{display:flex;gap:clamp(20px,4vw,40px)}
 @media (min-width:1100px) and (max-height:720px){.rail{--gap:44px}.brand svg{width:110px;margin-bottom:4px}.rail .to{margin-top:12px}.rail div{padding-top:22px}.rail .more{margin-top:18px}.rail .more::after{top:-20px;height:26px}}
 @media (max-width:699px){
   .site{font-size:18px}
+  h1{font-size:min(16cqw,6rem)}
   .rail .brand{font-size:clamp(1rem,5vw,1.25rem)}
   .rail li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .now{display:block;position:absolute;top:17px;right:calc(var(--edge) + 72px);padding:3px 6px 4px;font-size:.88rem;line-height:1.15;white-space:nowrap}
+  .now{display:block;position:absolute;top:17px;right:calc(var(--edge) + 58px);padding:3px 6px 4px;font-size:.88rem;line-height:1.15;white-space:nowrap}
   .pair{scroll-margin-top:92px;padding-top:30px}
   .tout ul{--row:calc((100cqw - 2*var(--edge) - 18px)/3.02);gap:14px}
   .tout li{--drop:24px}

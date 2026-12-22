@@ -90,7 +90,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     state = next
     pair.classList.toggle('done', next === 'painting')
     stop.classList.toggle('done', next === 'painting')
-    button.textContent = next === 'painting' ? 'Revoir la photo' : 'Peindre'
+    button.textContent = next === 'painting' ? 'Show the photo' : 'Paint it'
   }
 
   function paint() {
@@ -99,7 +99,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     last = null
     setState('painting')
     progress(1)
-    document.getElementById('status').textContent = title + ' : la peinture est visible'
+    document.getElementById('status').textContent = title + ': the painting is showing'
     const w = canvas.width, h = canvas.height, r = radius(), rows = Math.ceil(h / (r * 1.25)), path = []
     for (let i = 0; i <= rows; i++) {
       const y = i * h / rows
@@ -117,7 +117,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     seen.clear()
     setState('photo')
     progress(0)
-    document.getElementById('status').textContent = title + ' : la photo est visible'
+    document.getElementById('status').textContent = title + ': the photo is showing'
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     cover()
     teaser(0)

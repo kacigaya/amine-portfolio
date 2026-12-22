@@ -25,10 +25,8 @@ function show(index) {
   image.src = button.dataset.full
   image.alt = source.alt
   title.textContent = button.dataset.title || ''
-  title.lang = button.dataset.lang || 'fr'
   dialog.querySelector('small').textContent = button.dataset.info || ''
   dialog.querySelector('q').textContent = button.dataset.text || ''
-  dialog.querySelector('q').lang = button.dataset.lang || 'fr'
   dialog.classList.toggle('hung', list[open].matches('[data-kind=painting]'))
   dialog.classList.toggle('lit', list[open].matches('[data-kind=digital]'))
   dialog.classList.toggle('told', !!button.dataset.text)

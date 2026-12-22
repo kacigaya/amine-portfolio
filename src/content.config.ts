@@ -10,7 +10,6 @@ const works = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(1),
-      language: z.enum(['fr', 'en']),
       kind: z.enum(['painting', 'drawing', 'digital']),
       image: image(),
       alt: z.string().min(1),
@@ -42,11 +41,8 @@ const trajet = defineCollection({
             station: z.string().min(1),
             place: z.string().min(1),
             caption: text,
-            captionEn: text,
-            translation: text,
             note: text,
             quote: text,
-            quoteFr: text,
             colour: z.enum(Object.keys(colours) as [keyof typeof colours, ...(keyof typeof colours)[]]),
             stroke: z.string().regex(strokePattern),
           }),

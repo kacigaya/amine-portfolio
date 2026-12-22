@@ -7,11 +7,11 @@ const { stops } = Astro.props
 const last = stops.at(-1)
 ---
 
-<nav class="rail" aria-label="Le trajet">
+<nav class="rail" aria-label="The line">
   <div>
     <a class="brand" href={`#${stops[0].work.id}`}><Signature width="359" height="235" aria-hidden="true" />Amine Sekhane</a>
     <a class="to" href={`#${last.work.id}`}>
-      <b class="sr">Direction</b>
+      <b class="sr">Towards</b>
       <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 7h17M11 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" /></svg>
       {last.station}
     </a>
@@ -26,6 +26,6 @@ const last = stops.at(-1)
       }
       <li class="train" aria-hidden="true"><img src={train} width="30" height="30" alt="" /></li>
     </ol>
-    <a class="more" href="#tout"><b class="short">Tout voir</b><b class="long">Voir toutes mes créations</b></a>
+    <a class="more" href="#all"><b class="short">See all</b><b class="long">See all my work</b></a>
   </div>
 </nav>

@@ -19,14 +19,14 @@ const everything = await fromNightToDay([...works, ...photos], item => item.data
 const unpainted = everything.filter(item => item.collection === 'photos' && item.data.unpainted)
 const digital = works.filter(work => work.data.kind === 'digital')
 const workOf = stop => works.find(work => work.id === stop.work.id)!.data
-const title = 'Amine Sekhane, peinture et photographie'
-const description = 'Les peintures d’Amine Sekhane, cachées sous ses photographies.'
+const title = 'Amine Sekhane, painting and photography'
+const description = 'Paintings by Amine Sekhane, hidden under photographs.'
 const page = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site)
 const preview = await getImage({ src: workOf(stops[0]).image, width: 1080, format: 'jpg' })
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,10 +57,10 @@ const preview = await getImage({ src: workOf(stops[0]).image, width: 1080, forma
       <footer class="end">
         <div>
           <a href="https://www.instagram.com/amine_skn/" target="_blank" rel="noopener">@amine_skn</a>
-          <p>La suite est sur Instagram. <span class="en" lang="en">More on Instagram.</span></p>
+          <p>More on Instagram.</p>
         </div>
-        <Image src={stage} alt="Deux artistes, minuscules et éclairés, au milieu d’une salle de concert noire." widths={[640, 1080, 1616]} sizes="100vw" />
-        <p class="credit">Site créé avec Astro par <a href="https://kacigaya.github.io/" target="_blank" rel="noopener">Gaya KACI</a></p>
+        <Image src={stage} alt="Two performers, tiny and lit, in the middle of a black concert hall." widths={[640, 1080, 1616]} sizes="100vw" />
+        <p class="credit">Site made with Astro by <a href="https://kacigaya.github.io/" target="_blank" rel="noopener">Gaya KACI</a></p>
       </footer>
       <p class="sr" role="status" id="status"></p>
     </div>

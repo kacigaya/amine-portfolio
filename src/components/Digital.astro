@@ -7,10 +7,10 @@ const [widest, ...others] = [...works].sort((a, b) => shape(b) - shape(a))
 const rows = [[widest], others].filter(row => row.length)
 ---
 
-<section class="digital" id="numerique">
+<section class="digital" id="digital">
   <div>
-    <h2><b>Peint.</b> Sans peinture.</h2>
-    <p>Arts numériques. <span class="en" lang="en">Digital art.</span></p>
+    <h2><b>Painted.</b> Without paint.</h2>
+    <p>Digital art.</p>
   </div>
   {
     rows.map((row, index) => (

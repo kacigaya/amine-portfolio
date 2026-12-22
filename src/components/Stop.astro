@@ -24,9 +24,8 @@ const photo = await getImage({
     {
       index === 0 && (
         <div class="lead">
-          <h1><b>Vu,</b> puis peint.</h1>
-          <p>Il y a une peinture sous chaque photo. Glissez dessus pour la peindre.</p>
-          <p class="en" lang="en">There is a painting under every photograph. Drag across it, or press “Peindre”.</p>
+          <h1><b>Seen,</b> then painted.</h1>
+          <p>There is a painting under every photograph. Drag across it, or press “Paint it”.</p>
         </div>
       )
     }
@@ -44,22 +43,19 @@ const photo = await getImage({
         <i class="brush" aria-hidden="true"></i>
       </div>
     </div>
-    <h2 lang={work.language}>{work.title}</h2>
+    <h2>{work.title}</h2>
     <div class="words">
-      {stop.translation && <p class="en" lang="en">{stop.translation}</p>}
-      {stop.note && <p class="note" lang="en">“{stop.note}”</p>}
+      {stop.note && <p class="note">“{stop.note}”</p>}
       <div class="card">
         <p class="place">{stop.place}</p>
         {stop.caption && <p>{stop.caption}</p>}
-        {stop.captionEn && <p class="en" lang="en">{stop.captionEn}</p>}
       </div>
-      <button type="button">Peindre</button>
+      <button type="button">Paint it</button>
     </div>
     {
       stop.quote && (
         <blockquote>
-          <p lang="en">“{stop.quote}”</p>
-          {stop.quoteFr && <footer>« {stop.quoteFr} »</footer>}
+          <p>“{stop.quote}”</p>
         </blockquote>
       )
     }
