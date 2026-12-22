@@ -2,58 +2,40 @@ stops:
   - work: flashback
     photo: ../assets/trajet/stops/0/photo.jpg
     station: Saint-Michel
-    place: Espace Saint-Michel
-    caption: Cinema, Paris
     colour: bleu
     stroke: 0.1,0.66 0.36,0.47 0.82,0.24
   - work: coffee
     photo: ../assets/trajet/stops/1/photo.jpg
     station: The café
-    place: The café
-    caption: Oil painting, 50 × 40 cm.
-    note: Not everyone you wait for is meant to return.
     colour: orange
     stroke: 0.96,0.5 0.72,0.72 0.16,0.9
   - work: yellow-lights
     photo: ../assets/trajet/stops/2/photo.jpg
     station: Street, by day
-    place: Street, by day
-    caption: Seen in daylight, painted at night.
     colour: ocre
     stroke: 0.94,0.26 0.7,0.5 0.5,0.94
   - work: dream
     photo: ../assets/trajet/stops/3/photo.jpg
     station: The crossroads
-    place: The crossroads
-    caption: In the rain, at night.
     colour: petrole
     stroke: 0.3,0.16 0.34,0.5 0.26,0.96
   - work: abysses
     photo: ../assets/trajet/stops/4/photo.jpg
     station: Street, by night
-    place: Street, by night
-    caption: Oil painting. Posted with lyrics by Vald.
     colour: mauve
     stroke: 0.3,0.2 0.42,0.46 0.38,0.76
   - work: homeward
     photo: ../assets/trajet/stops/5/photo.jpg
     station: The train
-    place: The train
-    caption: Oil on canvas, about a song played on every train home from art school.
-    quote: always reminds me how far i am
     colour: rouge
     stroke: 0.05,0.66 0.3,0.42 0.62,0.2
   - work: belleville
     photo: ../assets/trajet/stops/6/photo.jpg
     station: The airport
-    place: The airport
-    caption: Oil on canvas.
     colour: brique
     stroke: 0.2,0.94 0.28,0.5 0.36,0.12
   - work: going-home
     photo: ../assets/trajet/stops/7/photo.jpg
     station: In flight
-    place: In flight
-    caption: Above the clouds and the lit cities.
     colour: violet
     stroke: 0.24,0.62 0.46,0.4 0.74,0.3

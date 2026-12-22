@@ -24,8 +24,8 @@ const photo = await getImage({
     {
       index === 0 && (
         <div class="lead">
-          <h1><b>Seen,</b> then painted.</h1>
-          <p>There is a painting under every photograph. Drag across it, or press “Paint it”.</p>
+          <h1>Paintings</h1>
+          <p>Drag across a photo to reveal the painting.</p>
         </div>
       )
     }
@@ -45,19 +45,8 @@ const photo = await getImage({
     </div>
     <h2>{work.title}</h2>
     <div class="words">
-      {stop.note && <p class="note">“{stop.note}”</p>}
-      <div class="card">
-        <p class="place">{stop.place}</p>
-        {stop.caption && <p>{stop.caption}</p>}
-      </div>
-      <button type="button">Paint it</button>
+      {work.medium && <div class="card"><p>{work.medium}</p></div>}
+      <button type="button">Show painting</button>
     </div>
-    {
-      stop.quote && (
-        <blockquote>
-          <p>“{stop.quote}”</p>
-        </blockquote>
-      )
-    }
   </div>
 </section>

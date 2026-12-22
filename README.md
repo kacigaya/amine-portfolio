@@ -36,7 +36,7 @@ text: Optional text by the artist.
 ```
 
 - `kind` is `painting` (hung from a nail), `drawing` (pinned), or `digital` (shown on a screen, also in the digital art section).
-- Photographs are in `src/content/photos`. With `unpainted: true`, a photograph also appears in the "Not painted yet" strip.
+- Photographs are in `src/content/photos`. With `unpainted: true`, a photograph also appears in the "Photographs" strip.
 - To remove an item, delete its text file and its image folder.
 - `src/content/trajet.yaml` lists the stops of the metro line, in order. The line holds 2 to 9 stops, because a longer line does not fit beside the page on a laptop.
 - In a stop, `colour` is one of the names in `src/lib/wall.js`, and `stroke` is the first brush stroke, as x,y points between 0 and 1.

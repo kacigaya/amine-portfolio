@@ -90,7 +90,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     state = next
     pair.classList.toggle('done', next === 'painting')
     stop.classList.toggle('done', next === 'painting')
-    button.textContent = next === 'painting' ? 'Show the photo' : 'Paint it'
+    button.textContent = next === 'painting' ? 'Show photo' : 'Show painting'
   }
 
   function paint() {
