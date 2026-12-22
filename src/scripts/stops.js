@@ -7,23 +7,25 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
   const button = pair.querySelector('button')
   const brush = pair.querySelector('.brush')
   const mount = pair.querySelector('.mount')
-  const title = pair.querySelector('h2').textContent
+  const heading = pair.querySelector('h2')
+  const title = heading.textContent
   const ctx = canvas.getContext('2d')
   const photo = new Image()
   const seen = new Set()
-  let bristles, normal, travelled, last, frame, state = 'photo'
+  let bristles, inks, shown = 0, normal, travelled, last, frame, state = 'photo'
 
   const radius = () => canvas.width * .085
   const stop = document.querySelectorAll('.rail li')[index]
-  const progress = p => { pair.style.setProperty('--p', p); stop.style.setProperty('--p', p) }
+  const progress = p => { if (p === shown) return; shown = p; heading.style.setProperty('--p', p); stop.style.setProperty('--p', p) }
   const cover = () => { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(photo, 0, 0, canvas.width, canvas.height) }
 
   function load() {
     normal = null
     travelled = 0
+    inks = Array.from({ length: 8 }, (_, i) => ({ w: .025 + Math.random() * .06, a: i < 3 ? Math.random() * .7 : .45 + Math.random() * .55 }))
     bristles = Array.from({ length: 64 }, (_, i) => {
       const o = (i / 63) * 2 - 1
-      return { d: Math.random() ** 2 * 1.1, o: o + (Math.random() - .5) * .05, w: .025 + Math.random() * .06, a: Math.abs(o) > .72 ? Math.random() * .7 : .45 + Math.random() * .55 }
+      return { d: Math.random() ** 2 * 1.1, o: o + (Math.random() - .5) * .05, ink: inks[Math.abs(o) > .72 ? i % 3 : 3 + i % 5] }
     })
   }
 
@@ -39,26 +41,34 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     }
     const from = normal || n
     const back = { x: a.x - dx / len * .6, y: a.y - dy / len * .6 }
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.lineCap = 'butt'
     for (const t of bristles) {
       if (travelled < t.d * r || travelled > total - t.d * r) continue
-      ctx.globalAlpha = t.a
-      ctx.lineWidth = t.w * r * 2
-      ctx.beginPath()
-      ctx.moveTo(back.x + from.x * t.o * r, back.y + from.y * t.o * r)
-      ctx.lineTo(b.x + n.x * t.o * r, b.y + n.y * t.o * r)
-      ctx.stroke()
+      t.ink.path ??= new Path2D()
+      t.ink.path.moveTo(back.x + from.x * t.o * r, back.y + from.y * t.o * r)
+      t.ink.path.lineTo(b.x + n.x * t.o * r, b.y + n.y * t.o * r)
     }
     normal = n
     travelled += len
   }
 
+  function wipe() {
+    ctx.globalCompositeOperation = 'destination-out'
+    ctx.lineCap = 'butt'
+    for (const ink of inks) {
+      if (!ink.path) continue
+      ctx.globalAlpha = ink.a
+      ctx.lineWidth = ink.w * radius() * 2
+      ctx.stroke(ink.path)
+      ink.path = null
+    }
+  }
+
+  const covered = () => seen.size / (COLS * ROWS)
+
   function mark(p) {
     const cw = canvas.width / COLS, ch = canvas.height / ROWS, r = radius()
     for (let c = 0; c < COLS; c++) for (let l = 0; l < ROWS; l++)
       if (Math.hypot((c + .5) * cw - p.x, (l + .5) * ch - p.y) < r) seen.add(l * COLS + c)
-    progress(Math.min(1, seen.size / (COLS * ROWS) / ENOUGH))
   }
 
   function along(points, ms, end) {
@@ -72,7 +82,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     }
     const step = radius() * .35
     let done = 0, prev = points[0], start
-    const advance = to => { while (done < to) { done = Math.min(to, done + step); const p = at(done); stroke(prev, p, total); prev = p } }
+    const advance = to => { while (done < to) { done = Math.min(to, done + step); const p = at(done); stroke(prev, p, total); prev = p } wipe() }
     load()
     if (!ms) { advance(total); end?.(); return }
     const tick = now => {
@@ -139,12 +149,14 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     teaser(0)
   }
 
-  const local = e => {
+  const locate = () => {
     const b = canvas.getBoundingClientRect(), angle = -(parseFloat(getComputedStyle(mount).rotate) || 0) * Math.PI / 180
-    const x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2
-    return { x: x * Math.cos(angle) - y * Math.sin(angle) + canvas.clientWidth / 2, y: x * Math.sin(angle) + y * Math.cos(angle) + canvas.clientHeight / 2 }
+    const cos = Math.cos(angle), sin = Math.sin(angle), width = canvas.clientWidth, height = canvas.clientHeight
+    return (e, k = canvas.width / width) => {
+      const x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2
+      return { x: (x * cos - y * sin + width / 2) * k, y: (x * sin + y * cos + height / 2) * k }
+    }
   }
-  const point = e => { const p = local(e), k = canvas.width / canvas.clientWidth; return { x: p.x * k, y: p.y * k } }
 
   canvas.addEventListener('pointerdown', e => {
     if (e.button || state === 'painting' || box.classList.contains('waiting')) return
@@ -152,10 +164,10 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     cancelAnimationFrame(frame)
     canvas.setPointerCapture(e.pointerId)
     load()
-    last = point(e)
+    last = locate()(e)
   })
   canvas.addEventListener('pointermove', e => {
-    const at = local(e), long = canvas.clientWidth * .17
+    const point = locate(), at = point(e, 1), long = canvas.clientWidth * .17
     const turn = last && normal ? Math.atan2(normal.y, normal.x) - Math.PI / 2 : 0
     brush.style.height = long + 'px'
     brush.style.transform = `translate(${at.x - 4}px,${at.y - long / 2}px) rotate(${turn}rad)`
@@ -170,11 +182,13 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
         last = q
       }
     }
+    wipe()
+    progress(Math.min(1, Math.floor(covered() / ENOUGH * 20) / 20))
   })
   const lift = () => {
     if (!last) return
     last = null
-    if (seen.size / (COLS * ROWS) >= ENOUGH) paint()
+    if (covered() >= ENOUGH) paint()
   }
   canvas.addEventListener('pointerleave', () => brush.classList.remove('on'))
   canvas.addEventListener('pointerup', lift)
