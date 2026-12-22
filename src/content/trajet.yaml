@@ -38,7 +38,7 @@ stops:
     place: La rue, de nuit
     caption: Peinture à l’huile. Publiée avec des paroles de Vald.
     captionEn: Oil painting. Posted with lyrics by Vald.
-    colour: vert
+    colour: mauve
     stroke: 0.3,0.2 0.42,0.46 0.38,0.76
   - work: homeward
     photo: ../assets/trajet/stops/5/photo.jpg

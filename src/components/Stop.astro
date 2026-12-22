@@ -17,7 +17,7 @@ const photo = await getImage({
 <section
   class:list={['pair', stopLayout(index, ratio)]}
   id={stop.work.id}
-  style={`--tilt:${stopTilt(index)}deg;--painted:${painted};--tint:${tint}`}
+  style={`--i:${index};--tilt:${stopTilt(index)}deg;--painted:${painted};--tint:${tint}`}
   data-stroke={stop.stroke}
 >
   <div class="wrap">
