@@ -42,14 +42,13 @@ stops:
     stroke: 0.3,0.2 0.42,0.46 0.38,0.76
   - work: homeward
     photo: ../assets/trajet/stops/5/photo.jpg
-    station: Commerce
-    place: Commerce
+    station: Le train
+    place: Le train
     caption: >-
-      Métro, Paris. Huile sur toile, d’après une chanson écoutée dans chaque
-      train du retour, du temps de l’école d’art.
+      Huile sur toile, d’après une chanson écoutée dans chaque train du retour,
+      du temps de l’école d’art.
     captionEn: >-
-      Paris metro. Oil on canvas, about a song played on every train home from
-      art school.
+      Oil on canvas, about a song played on every train home from art school.
     quote: always reminds me how far i am
     quoteFr: Me rappelle toujours à quel point je suis loin.
     colour: rouge
