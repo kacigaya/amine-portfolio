@@ -12,7 +12,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
   const ctx = canvas.getContext('2d')
   const photo = new Image()
   const seen = new Set()
-  let bristles, inks, shown = 0, normal, travelled, last, frame, state = 'photo'
+  let bristles, inks, trail, point, pending, turn = 135, shown = 0, normal, travelled, last, frame, state = 'photo'
 
   const radius = () => canvas.width * .085
   const stop = document.querySelectorAll('.rail li')[index]
@@ -20,44 +20,69 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
   const cover = () => { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(photo, 0, 0, canvas.width, canvas.height) }
 
   function load() {
+    if (pending != null) {
+      cancelAnimationFrame(pending)
+      wipe()
+    }
     normal = null
     travelled = 0
-    inks = Array.from({ length: 8 }, (_, i) => ({ w: .025 + Math.random() * .06, a: i < 3 ? Math.random() * .7 : .45 + Math.random() * .55 }))
-    bristles = Array.from({ length: 64 }, (_, i) => {
-      const o = (i / 63) * 2 - 1
-      return { d: Math.random() ** 2 * 1.1, o: o + (Math.random() - .5) * .05, ink: inks[Math.abs(o) > .72 ? i % 3 : 3 + i % 5] }
-    })
+    trail = []
+    inks = [.3, .45, .6, .8, .9, 1, 1, 1].map((a, i) => ({ a, w: [.02, .028, .034, .044, .052, .06, .068, .08][i] }))
+    bristles = Array.from({ length: 76 }, (_, i) => {
+      const o = (i - 37.5) * .025
+      const edge = Math.abs(o) > .76
+      const ink = inks[edge ? Math.floor(Math.random() * 5) : 2 + Math.floor(Math.random() * 6)]
+      return { o, ink, phase: Math.random() * 6.28, start: Math.random() ** 2 * .46, lag: Math.random() ** 2 * .3 }
+    }).sort((a, b) => a.lag - b.lag)
   }
 
-  function stroke(a, b, total = Infinity) {
+  function stroke(a, b) {
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy)
-    if (len < 1) return
+    if (!len) return
     const r = radius()
     let n = { x: -dy / len, y: dx / len }
     if (normal) {
       if (n.x * normal.x + n.y * normal.y < 0) n = { x: -n.x, y: -n.y }
-      const mx = normal.x * .7 + n.x * .3, my = normal.y * .7 + n.y * .3, m = Math.hypot(mx, my) || 1
+      const k = 1 - Math.exp(-len / r * 2)
+      const mx = normal.x * (1 - k) + n.x * k, my = normal.y * (1 - k) + n.y * k, m = Math.hypot(mx, my) || 1
       n = { x: mx / m, y: my / m }
     }
-    const from = normal || n
-    const back = { x: a.x - dx / len * .6, y: a.y - dy / len * .6 }
-    for (const t of bristles) {
-      if (travelled < t.d * r || travelled > total - t.d * r) continue
-      t.ink.path ??= new Path2D()
-      t.ink.path.moveTo(back.x + from.x * t.o * r, back.y + from.y * t.o * r)
-      t.ink.path.lineTo(b.x + n.x * t.o * r, b.y + n.y * t.o * r)
-    }
+    if (!trail.length) trail.push({ ...a, n, d: 0 })
     normal = n
     travelled += len
+    trail.push({ ...b, n, d: travelled })
+    let i = trail.length - 1
+    for (const t of bristles) {
+      const d = travelled - t.lag * r
+      if (d <= t.start * r) continue
+      while (i > 1 && trail[i - 1].d > d) i--
+      const sample = distance => {
+        let j = i
+        while (j > 1 && trail[j - 1].d > distance) j--
+        const p = trail[j - 1], q = trail[j], k = (distance - p.d) / (q.d - p.d)
+        const offset = r * (t.o + (.007 + .03 * t.o ** 4) * Math.sin(distance / r * 3 + t.phase))
+        return {
+          x: p.x + (q.x - p.x) * k + (p.n.x + (q.n.x - p.n.x) * k) * offset,
+          y: p.y + (q.y - p.y) * k + (p.n.y + (q.n.y - p.n.y) * k) * offset
+        }
+      }
+      const from = t.prev || sample(t.start * r), to = sample(d)
+      t.ink.path ??= new Path2D()
+      t.ink.path.moveTo(from.x, from.y)
+      t.ink.path.lineTo(to.x, to.y)
+      t.prev = to
+    }
+    while (trail[1].d < travelled - .3 * r) trail.shift()
   }
 
   function wipe() {
+    pending = null
     ctx.globalCompositeOperation = 'destination-out'
-    ctx.lineCap = 'butt'
+    ctx.lineCap = 'round'
     for (const ink of inks) {
       if (!ink.path) continue
       ctx.globalAlpha = ink.a
-      ctx.lineWidth = ink.w * radius() * 2
+      ctx.lineWidth = ink.w * radius()
       ctx.stroke(ink.path)
       ink.path = null
     }
@@ -82,7 +107,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     }
     const step = radius() * .35
     let done = 0, prev = points[0], start
-    const advance = to => { while (done < to) { done = Math.min(to, done + step); const p = at(done); stroke(prev, p, total); prev = p } wipe() }
+    const advance = to => { while (done < to) { done = Math.min(to, done + step); const p = at(done); stroke(prev, p); prev = p } wipe() }
     load()
     if (!ms) { advance(total); end?.(); return }
     const tick = now => {
@@ -107,6 +132,7 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     box.classList.remove('waiting')
     cancelAnimationFrame(frame)
     last = null
+    brush.classList.remove('on')
     setState('painting')
     progress(1)
     document.getElementById('status').textContent = title + ': the painting is showing'
@@ -139,6 +165,8 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio)
     if (!w || !h || (w === canvas.width && h === canvas.height)) return
     cancelAnimationFrame(frame)
+    cancelAnimationFrame(pending)
+    pending = null
     canvas.width = w
     canvas.height = h
     if (state === 'painting') return
@@ -152,10 +180,17 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
   const locate = () => {
     const b = canvas.getBoundingClientRect(), angle = -(parseFloat(getComputedStyle(mount).rotate) || 0) * Math.PI / 180
     const cos = Math.cos(angle), sin = Math.sin(angle), width = canvas.clientWidth, height = canvas.clientHeight
-    return (e, k = canvas.width / width) => {
-      const x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2
+    const sx = scrollX, sy = scrollY, k = canvas.width / width
+    return e => {
+      const x = e.pageX - sx - b.left - b.width / 2, y = e.pageY - sy - b.top - b.height / 2
       return { x: (x * cos - y * sin + width / 2) * k, y: (x * sin + y * cos + height / 2) * k }
     }
+  }
+
+  function cursor(e) {
+    brush.classList.toggle('on', e.pointerType !== 'touch' && state === 'photo')
+    if (e.pointerType === 'touch') return
+    brush.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) rotate(${turn}deg)`
   }
 
   canvas.addEventListener('pointerdown', e => {
@@ -164,17 +199,19 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
     cancelAnimationFrame(frame)
     canvas.setPointerCapture(e.pointerId)
     load()
-    last = locate()(e)
+    point = locate()
+    last = point(e)
+    cursor(e)
   })
   canvas.addEventListener('pointermove', e => {
-    const point = locate(), at = point(e, 1), long = canvas.clientWidth * .17
-    const turn = last && normal ? Math.atan2(normal.y, normal.x) - Math.PI / 2 : 0
-    brush.style.height = long + 'px'
-    brush.style.transform = `translate(${at.x - 4}px,${at.y - long / 2}px) rotate(${turn}rad)`
-    brush.classList.add('on')
-    if (!last) return
-    for (const move of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) {
+    if (!last) return cursor(e)
+    const moves = e.getCoalescedEvents?.()
+    for (const move of moves?.length ? moves : [e]) {
       const p = point(move), steps = Math.ceil(Math.hypot(p.x - last.x, p.y - last.y) / (radius() * .4)), from = last
+      if (steps && !still) {
+        const length = Math.hypot(p.x - from.x, p.y - from.y)
+        turn += (135 + 24 * (p.x - from.x) / length - turn) * (1 - Math.exp(-length / radius()))
+      }
       for (let i = 1; i <= steps; i++) {
         const q = { x: from.x + (p.x - from.x) * i / steps, y: from.y + (p.y - from.y) * i / steps }
         stroke(last, q)
@@ -182,7 +219,8 @@ document.querySelectorAll('.pair').forEach((pair, index) => {
         last = q
       }
     }
-    wipe()
+    cursor(e)
+    pending ??= requestAnimationFrame(wipe)
     progress(Math.min(1, Math.floor(covered() / ENOUGH * 20) / 20))
   })
   const lift = () => {

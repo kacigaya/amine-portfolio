@@ -20,6 +20,7 @@ const photo = await getImage({
   style={`--i:${index};--tilt:${stopTilt(index)}deg;--painted:${painted};--tint:${tint}`}
   data-stroke={stop.stroke}
 >
+  <i class="brush" aria-hidden="true"></i>
   <div class="wrap">
     {
       index === 0 && (
@@ -40,7 +41,6 @@ const photo = await getImage({
           loading={index === 0 ? 'eager' : 'lazy'}
         />
         <canvas data-src={photo.src} aria-hidden="true"></canvas>
-        <i class="brush" aria-hidden="true"></i>
       </div>
     </div>
     <h2>{work.title}</h2>
