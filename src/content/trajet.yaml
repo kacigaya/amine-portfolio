@@ -6,41 +6,41 @@ stops:
     stroke: 0.1,0.66 0.36,0.47 0.82,0.24
   - work: coffee
     photo: ../assets/trajet/stops/1/photo.jpg
-    station: The café
+    station: Les Halles
     colour: orange
     stroke: 0.96,0.5 0.72,0.72 0.16,0.9
   - work: yellow-lights
     photo: ../assets/trajet/stops/2/photo.jpg
-    station: Street, by day
+    station: Rue du Bac
     colour: ocre
     stroke: 0.94,0.26 0.7,0.5 0.5,0.94
   - work: dream
     photo: ../assets/trajet/stops/3/photo.jpg
-    station: The crossroads
+    station: Havre–Caumartin
     colour: petrole
     stroke: 0.3,0.16 0.34,0.5 0.26,0.96
   - work: abysses
     photo: ../assets/trajet/stops/4/photo.jpg
-    station: Street, by night
+    station: Abbesses
     colour: mauve
     stroke: 0.3,0.2 0.42,0.46 0.38,0.76
   - work: homeward
     photo: ../assets/trajet/stops/5/photo.jpg
-    station: The train
+    station: Saint-Lazare
     colour: rouge
     stroke: 0.05,0.66 0.3,0.42 0.62,0.2
   - work: belleville
     photo: ../assets/trajet/stops/6/photo.jpg
-    station: The airport
+    station: Belleville
     colour: brique
     stroke: 0.2,0.94 0.28,0.5 0.36,0.12
   - work: going-home
     photo: ../assets/trajet/stops/7/photo.jpg
-    station: In flight
+    station: Aéroport d’Orly
     colour: violet
     stroke: 0.24,0.62 0.46,0.4 0.74,0.3
   - work: embrace
     photo: ../assets/trajet/stops/8/photo.jpg
-    station: The avenue
+    station: Avenue Émile Zola
     colour: bleu
     stroke: 0.1,0.16 0.4,0.3 0.74,0.44
